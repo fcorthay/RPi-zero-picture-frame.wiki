@@ -1,1 +1,26 @@
-= RPi zero picture frame =
+A digital canvas is made out of a high definition screen and a processor to display images.
+The system described here is built around a
+[https://www.raspberrypi.com/products/raspberry-pi-zero/ Raspberry Pi (RPi) zero].
+
+= RPi setup =
+
+The RPi can be loaded with a console-only (RPi OS Lite) or a desktop environment.
+The desktop environment includes many additional items such as the mouse cursor, toolbars
+and other notification elements
+whilst the console environment has to deal directly
+with the screen's [https://en.wikipedia.org/wiki/Framebuffer framebuffer].
+The latter option is preferred here.
+
+First, some [[OS specifics]] have to be installed, including the image viewer.
+
+= Slideshow service =
+
+The [[slideshow service]] allows to play the slideshow from system boot.
+
+= xPL control =
+
+The slideshow can be [[xPL control|controlled]]
+via [https://github.com/fcorthay/xPL/wiki/Base-install xPL].
+
+First install the [https://github.com/fcorthay/xPL/wiki/Base-install xPL base system]
+and then the [[xPL interface]].
