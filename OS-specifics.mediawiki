@@ -1,0 +1,62 @@
+After the installation of [https://en.wikipedia.org/wiki/Raspberry_Pi_OS#Versions RPi OS Lite],
+e.g. with the help of [https://www.raspberrypi.com/software/ Raspberry Pi Imager],
+some additional stepss are needed.
+
+= RPi OS =
+
+== Python library ==
+
+The python <code>filetype</code> library allows to determine if a file contains an image.
+Install it:
+ sudo apt install python3-filetype
+
+== Canvas user ==
+
+The configuration and the images are stored in the directory of the user <code>canvas</code>.
+Also, the slideshow script is being run by that user who has limited rights.
+
+Add the <code>canvas</code> user:
+ sudo useradd -m -g users -G users,dialout,input,tty,audio,video -s /bin/bash canvas
+ sudo passwd canvas
+<!-- ofMyMuseum -->
+
+Add image folders in <code>/home/canvas/Pictures</code>.
+The folders will correspond to viewlists.
+
+== Screen blanking ==
+
+Prevent screen blanking:
+ sudo nano /boot/firmware/cmdline.txt
+and add <code> consoleblank=0</code> (with the leading space)
+to the end of the single line of text.
+
+Reboot to apply:
+ sudo reboot
+
+= Image wiewer =
+
+Install the [https://github.com/kraxel/fbida Linux console image viewer]:
+ sudo apt install -y fbi
+
+Test it (adapt path and filename):
+ PICTURES_PATH=/home/canvas/Pictures
+ IMAGE_LIST=Caravaggio
+ IMAGE=Judith_beheading_Holofernes.png
+ mkdir -p $PICTURES_PATH
+ fbi -a -noverbose $PICTURES_PATH/$IMAGE_LIST/$IMAGE
+ 
+ fbi -a -noverbose -t 2 $PICTURES_PATH/$IMAGE_LIST/*.png
+
+Write a default slide list:
+ PICTURES_PATH=/home/canvas/Pictures
+ IMAGE_LIST=Caravaggio
+ find $PICTURES_PATH/$IMAGE_LIST/ -type f > $PICTURES_PATH/imageList.txt
+ cat $PICTURES_PATH/imageList.txt
+
+Run the slideshow:
+ PICTURES_PATH=/home/canvas/Pictures
+ fbi -T 1 -noverbose -a -t 5 -l $PICTURES_PATH/imageList.txt
+
+= Alternatives =
+
+For a desktop environment, use <code>feh</code> for X11 or <code>imv</code> for Wayland.
