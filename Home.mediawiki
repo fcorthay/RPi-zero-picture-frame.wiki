@@ -19,8 +19,7 @@ The [[slideshow service]] allows to play the slideshow from system boot.
 
 = xPL control =
 
-The slideshow can be [[xPL control|controlled]]
-via [https://github.com/fcorthay/xPL/wiki/Base-install xPL].
+The slideshow can be controlled via [https://github.com/fcorthay/xPL/wiki/Base-install xPL].
 
 First install the [https://github.com/fcorthay/xPL/wiki/Base-install xPL base system]
 and then the [[xPL interface]].
