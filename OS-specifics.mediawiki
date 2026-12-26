@@ -59,4 +59,5 @@ Run the slideshow:
 
 = Alternatives =
 
-For a desktop environment, use <code>feh</code> for X11 or <code>imv</code> for Wayland.
+For a desktop environment, use [https://git.finalrewind.org/derf/feh feh] for X11
+or [https://sr.ht/~exec64/imv/ imv] for Wayland.
