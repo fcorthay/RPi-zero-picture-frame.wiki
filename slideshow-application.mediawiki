@@ -1,0 +1,27 @@
+= Application =
+
+Install the application:
+<pre>
+sudo apt install imv
+</pre>
+
+= Pictures =
+
+Prepare the <code>Pictures</code> directory:
+<pre>
+su canvas
+cd
+mkdir -p Pictures
+</pre>
+
+Copy files to the <code>Pictures</code> directory, e.g. via ssh.
+
+Change ownership and premissions:
+<pre>
+PICTURES_DIRECTORY='/home/canvas/Pictures'
+chmod 750 /home/canvas
+chown -R canvas:users $PICTURES_DIRECTORY
+chmod 775 $PICTURES_DIRECTORY
+chmod -R 664 $PICTURES_DIRECTORY/*
+chmod 775 $PICTURES_DIRECTORY/*
+</pre>
