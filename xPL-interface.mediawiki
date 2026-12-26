@@ -1,0 +1,31 @@
+The xPL interface:
+* allows to change the image list
+* sends trigger messages on image changes
+
+= Script =
+
+Add the following line in <code>~/.bash_aliases</code> (adapt to your installation of xPL):
+ export XPL_BASE_DIR=/home/control/Controls/xPL/
+
+Load the corresponding environment variable:
+ source ~/.bash_aliases
+
+Test the script:
+ $XPL_BASE_DIR/audio-video/xpl-canvas.py -v
+
+The image file names should be displayed as the slideshow steps.
+
+In another window, send a command to change the file list:
+ ls -l ${CANVAS_IMAGE_LIST%/*} | grep ^d
+ newList='Caravaggio'
+ $XPL_BASE_DIR/xPL-base/xpl-send.pl -vc canvas.basic list=$newList
+
+= Service =
+
+Copy the canvas xPL service file to the system:
+ sudo cp $XPL_BASE_DIR/services/xpl-canvas.service /etc/systemd/system/
+
+Launch the service
+ sudo service xpl-canvas start
+
+Check if it works by monitoring the xPL messages or by sending a filelist change command.
