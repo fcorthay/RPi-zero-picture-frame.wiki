@@ -59,5 +59,9 @@ Run the slideshow:
 
 = Alternatives =
 
+<!--
 For a desktop environment, use [https://git.finalrewind.org/derf/feh feh] for X11
 or [https://sr.ht/~exec64/imv/ imv] for Wayland.
+-->
+For a desktop environment, use [https://git.finalrewind.org/derf/feh feh] for X11
+or [[slideshow application|imv]] for Wayland.
